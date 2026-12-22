@@ -599,11 +599,11 @@ const Dashboard = () => {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-8 gap-4 md:gap-6">
           <div className="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6 w-full md:w-auto">
             <div className="flex items-center space-x-3 sm:space-x-4">
-              <div className="bg-cyan-600 p-2 sm:p-3 rounded-xl shadow-lg shadow-cyan-500/20 shrink-0">
+              <div className="bg-primary/20 p-2 sm:p-3 rounded-xl shadow-lg shadow-primary/20 shrink-0">
                 <FaChartLine className="text-xl sm:text-2xl" />
               </div>
               <div>
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-cyan-400">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-primary">
                   Stock Dashboard
                 </h1>
                 <p className="text-gray-400 text-sm sm:text-base">Track your investments in real-time</p>
@@ -620,7 +620,7 @@ const Dashboard = () => {
                     onFocus={() => { if (searchResults.length > 0) setShowDropdown(true); }}
                     onBlur={() => setTimeout(() => setShowDropdown(false), 200)}
                     placeholder={isMobile ? 'Search symbol' : 'Search stock symbol (e.g., AAPL, MSFT)'}
-                    className="w-full bg-black text-white pl-10 sm:pl-12 pr-3 sm:pr-4 py-2.5 sm:py-3 rounded-l-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 border border-white/20 placeholder-gray-400 caret-white text-sm sm:text-base"
+                    className="w-full bg-black text-white pl-10 sm:pl-12 pr-3 sm:pr-4 py-2.5 sm:py-3 rounded-l-xl focus:outline-none focus:ring-2 focus:ring-primary border border-white/20 placeholder-gray-400 caret-white text-sm sm:text-base"
                   />
                   <FaSearch className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
 
@@ -632,7 +632,7 @@ const Dashboard = () => {
                           className="px-4 py-2 hover:bg-gray-800 cursor-pointer text-sm border-b border-[#222] last:border-b-0 flex justify-between items-center"
                           onClick={() => handleSelectStock(result.symbol)}
                         >
-                          <span className="font-bold text-cyan-400">{result.symbol}</span>
+                          <span className="font-bold text-primary">{result.symbol}</span>
                           <span className="text-gray-400 text-xs truncate ml-2 text-right">{result.instrument_name} ({result.exchange})</span>
                         </li>
                       ))}
@@ -651,7 +651,7 @@ const Dashboard = () => {
 
           <div className="bg-gray-800/50 backdrop-blur-sm p-3 sm:p-4 rounded-xl border border-gray-700 w-full md:w-auto">
             <h2 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3 flex items-center">
-              <FaStar className="text-cyan-400 mr-2" />
+              <FaStar className="text-primary mr-2" />
               Favorites
             </h2>
             {favorites.length === 0 ? (
@@ -676,7 +676,7 @@ const Dashboard = () => {
                       type="button"
                       onClick={() => toggleFavorite(symbol)}
                       aria-label={`Remove ${symbol} from watchlist`}
-                      className="text-cyan-400 hover:text-cyan-300 transition-colors pr-4 py-2"
+                      className="text-primary hover:text-primary-hover transition-colors pr-4 py-2"
                     >
                       <FaStar />
                     </button>
@@ -798,7 +798,7 @@ const Dashboard = () => {
                         type="checkbox"
                         checked={showMAs.ma50}
                         onChange={(e) => setShowMAs(prev => ({ ...prev, ma50: e.target.checked }))}
-                        className="form-checkbox text-blue-500 bg-[#1a1a1a] border-gray-600 rounded"
+                        className="form-checkbox text-primary bg-[#1a1a1a] border-gray-600 rounded"
                       />
                       <span>50 MA</span>
                     </label>
@@ -807,7 +807,7 @@ const Dashboard = () => {
                         type="checkbox"
                         checked={showMAs.ma200}
                         onChange={(e) => setShowMAs(prev => ({ ...prev, ma200: e.target.checked }))}
-                        className="form-checkbox text-blue-500 bg-[#1a1a1a] border-gray-600 rounded"
+                        className="form-checkbox text-primary bg-[#1a1a1a] border-gray-600 rounded"
                       />
                       <span>200 MA</span>
                     </label>

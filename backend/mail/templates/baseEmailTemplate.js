@@ -1,12 +1,13 @@
 const baseEmailTemplate = ({
   title,
-  brandName = "Zelbi Assistant",
+  brandName = "Zelbi",
   eyebrow = "",
   heading,
   body,
   ctaText,
   ctaUrl,
-  ctaBackground = "#4F46E5",
+  ctaBackground = "#3affa3",
+  ctaColor = "#000000",
   footerNote = "If you did not request this email, you can safely ignore it.",
 }) => {
   return `
@@ -17,28 +18,36 @@ const baseEmailTemplate = ({
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${title}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#f4f7fb;font-family:Arial,Helvetica,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f7fb;padding:20px 10px;">
+<body style="margin:0;padding:0;background-color:#f4f4f5;font-family:'Segoe UI',Roboto,Arial,Helvetica,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f4f5;padding:30px 10px;">
     <tr>
       <td align="center">
-        <table width="420" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
+        <table width="480" cellpadding="0" cellspacing="0" border="0" style="background:#141414;border-radius:16px;overflow:hidden;">
+          <!-- Header -->
           <tr>
-            <td align="center" style="background:#4F46E5;padding:25px 20px;">
-              <h1 style="margin:0;color:#ffffff;font-size:28px;font-weight:700;">${brandName}</h1>
-              ${eyebrow ? `<p style="margin:8px 0 0;color:#e0e7ff;font-size:14px;">${eyebrow}</p>` : ""}
+            <td style="padding:28px 32px 20px;border-bottom:1px solid #2a2a2a;">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td>
+                    <h1 style="margin:0;color:#3affa3;font-size:24px;font-weight:700;letter-spacing:-0.5px;">${brandName}</h1>
+                  </td>
+                  ${eyebrow ? `<td align="right"><span style="display:inline-block;background:#3affa3;color:#000;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px;">${eyebrow}</span></td>` : ""}
+                </tr>
+              </table>
             </td>
           </tr>
+          <!-- Body -->
           <tr>
-            <td style="padding:30px;">
-              <h2 style="margin:0 0 20px;text-align:center;color:#111827;font-size:24px;">${heading}</h2>
-              <div style="color:#4b5563;font-size:15px;line-height:1.7;">
+            <td style="padding:32px;">
+              <h2 style="margin:0 0 24px;color:#ffffff;font-size:22px;font-weight:600;line-height:1.3;">${heading}</h2>
+              <div style="color:#a1a1aa;font-size:15px;line-height:1.7;">
                 ${body}
               </div>
               ${ctaText && ctaUrl ? `
-              <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:25px;">
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;">
                 <tr>
                   <td align="center">
-                    <a href="${ctaUrl}" style="background:${ctaBackground};color:#ffffff;padding:12px 24px;text-decoration:none;border-radius:8px;display:inline-block;font-weight:700;">
+                    <a href="${ctaUrl}" style="background:${ctaBackground};color:${ctaColor};padding:14px 32px;text-decoration:none;border-radius:10px;display:inline-block;font-weight:700;font-size:14px;">
                       ${ctaText}
                     </a>
                   </td>
@@ -46,11 +55,12 @@ const baseEmailTemplate = ({
               </table>` : ""}
             </td>
           </tr>
+          <!-- Footer -->
           <tr>
-            <td style="border-top:1px solid #e5e7eb;background:#fafafa;padding:20px;text-align:center;">
-              <p style="margin:0;color:#6b7280;font-size:13px;">${footerNote}</p>
-              <p style="margin:8px 0 0;">
-                <a href="mailto:support@zelbi.ai" style="color:#4F46E5;text-decoration:none;font-size:13px;">support@zelbi.ai</a>
+            <td style="border-top:1px solid #2a2a2a;padding:20px 32px;text-align:center;">
+              <p style="margin:0;color:#71717a;font-size:12px;line-height:1.6;">${footerNote}</p>
+              <p style="margin:10px 0 0;color:#71717a;font-size:12px;">
+                Powered by <a href="https://zelbi.ai" style="color:#3affa3;text-decoration:none;">Zelbi</a>
               </p>
             </td>
           </tr>

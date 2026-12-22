@@ -25,41 +25,30 @@ const logEmail = async (email, title, meta, result) => {
     }
 };
 
-/**
- * Sends an email through Brevo and logs it.
- * @param {string} email - Recipient
- * @param {string} title - Subject
- * @param {string} body - HTML content
- * @param {{ type?: string, userId?: string }} [meta] - For the admin email log
- */
 const mailSender = async (email, title, body, meta = {}) => {
     try {
         const response = await axios.post(
-            "https://api.brevo.com/v3/smtp/email",
+            "https://api.resend.com/emails",
             {
-                sender: {
-                    name: "Zelbi",
-                    email: process.env.MAIL_FROM || "djrabadiya2910@gmail.com",
-                },
-                to: [{ email }],
+                from: `Zelbi <${process.env.MAIL_FROM || "onboarding@resend.dev"}>`,
+                to: [email],
                 subject: title,
-                htmlContent: body,
+                html: body,
             },
             {
                 headers: {
-                    accept: "application/json",
-                    "api-key": process.env.BREVO_API_KEY,
-                    "content-type": "application/json",
+                    Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+                    "Content-Type": "application/json",
                 },
             }
         );
 
-        console.log("✅ Email sent:", response.data);
-        await logEmail(email, title, meta, { status: "sent", messageId: response.data?.messageId });
+        console.log("Email sent:", response.data);
+        await logEmail(email, title, meta, { status: "sent", messageId: response.data?.id });
         return response.data;
     } catch (error) {
         const reason = error.response?.data?.message || error.message;
-        console.error("❌ Email Error:", error.response?.data || error.message);
+        console.error("Email Error:", error.response?.data || error.message);
         await logEmail(email, title, meta, { status: "failed", error: String(reason).slice(0, 500) });
         throw error;
     }

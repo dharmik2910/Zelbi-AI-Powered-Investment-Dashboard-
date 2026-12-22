@@ -19,19 +19,34 @@ const sendAlertEmail = async (alert, price) => {
     const direction = alert.condition === "above" ? "risen above" : "fallen below";
     const currency = alert.currency ? ` ${escapeHtml(alert.currency)}` : "";
 
+    const isAbove = alert.condition === "above";
+    const arrowColor = isAbove ? "#22c55e" : "#ef4444";
+    const arrow = isAbove ? "&#9650;" : "&#9660;";
+
     const html = baseEmailTemplate({
         title: `${alert.symbol} price alert`,
         eyebrow: "Price Alert",
         heading: `${escapeHtml(alert.symbol)} has ${direction} your target`,
         body: `
-            <p style="margin:0 0 15px;">Hi ${escapeHtml(user.firstName || "there")},</p>
-            <p style="margin:0 0 15px;">${escapeHtml(alert.symbol)} is now trading at <strong>${price}${currency}</strong>, ${direction} your target of ${alert.targetPrice}${currency}.</p>
-            ${alert.note ? `<p style="margin:0 0 15px;">Your note: ${escapeHtml(alert.note)}</p>` : ""}
-            <p style="margin:0;font-size:12px;color:#6b7280;">Prices may be delayed. This alert has now been switched off.</p>
+            <p style="margin:0 0 20px;color:#d4d4d8;">Hi ${escapeHtml(user.firstName || "there")},</p>
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;overflow:hidden;margin:0 0 20px;">
+              <tr>
+                <td style="padding:20px;" align="center">
+                  <p style="margin:0 0 4px;color:#71717a;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Current Price</p>
+                  <p style="margin:0;color:${arrowColor};font-size:32px;font-weight:700;">${arrow} ${price}${currency}</p>
+                </td>
+                <td style="padding:20px;border-left:1px solid #2a2a2a;" align="center">
+                  <p style="margin:0 0 4px;color:#71717a;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Your Target</p>
+                  <p style="margin:0;color:#ffffff;font-size:32px;font-weight:700;">${alert.targetPrice}${currency}</p>
+                </td>
+              </tr>
+            </table>
+            ${alert.note ? `<table width="100%" cellpadding="0" cellspacing="0" style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;margin:0 0 20px;"><tr><td style="padding:14px 18px;"><p style="margin:0 0 2px;color:#71717a;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;">Your Note</p><p style="margin:0;color:#d4d4d8;font-size:14px;">${escapeHtml(alert.note)}</p></td></tr></table>` : ""}
+            <p style="margin:0;font-size:12px;color:#52525b;">Prices may be delayed. This alert has been switched off automatically.</p>
         `,
-        ctaText: "Open Dashboard",
+        ctaText: "View on Dashboard",
         ctaUrl: `${frontendUrl}/dashboard`,
-        footerNote: "You're receiving this because you set a price alert on Zelbi.",
+        footerNote: "You received this because you set a price alert on Zelbi.",
     });
 
     await mailSender(user.email, `Zelbi alert: ${alert.symbol} ${alert.condition} ${alert.targetPrice}`, html, {
