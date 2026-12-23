@@ -28,23 +28,27 @@ const logEmail = async (email, title, meta, result) => {
 const mailSender = async (email, title, body, meta = {}) => {
     try {
         const response = await axios.post(
-            "https://api.resend.com/emails",
+            "https://api.brevo.com/v3/smtp/email",
             {
-                from: `Zelbi <${process.env.MAIL_FROM || "onboarding@resend.dev"}>`,
-                to: [email],
+                sender: {
+                    name: "Zelbi",
+                    email: process.env.MAIL_FROM || "aea997001@smtp-brevo.com",
+                },
+                to: [{ email }],
                 subject: title,
-                html: body,
+                htmlContent: body,
             },
             {
                 headers: {
-                    Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-                    "Content-Type": "application/json",
+                    accept: "application/json",
+                    "api-key": process.env.BREVO_API_KEY,
+                    "content-type": "application/json",
                 },
             }
         );
 
         console.log("Email sent:", response.data);
-        await logEmail(email, title, meta, { status: "sent", messageId: response.data?.id });
+        await logEmail(email, title, meta, { status: "sent", messageId: response.data?.messageId });
         return response.data;
     } catch (error) {
         const reason = error.response?.data?.message || error.message;
